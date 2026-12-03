@@ -61,6 +61,8 @@ Enter the earliest stage whose check has not passed. A stage is done when its
   `tools/`, write a `pytest` test that fails, then the smallest code that passes
   it, one test at a time (red → green). Test through the function's inputs and
   outputs, not its internals. Notebooks are for exploration only and are not tested.
+  Run all tests with `python -m pytest -q` from the repo root (tests use small
+  made-up data in `tests/`, never `data/raw/`). All must pass before a commit.
 - **Explaining:** plain words, no jargon; give one recommendation with its
   reason, not a list of every option.
 - Every number written into an `A*.md` file must come from a script in this repo
