@@ -11,3 +11,6 @@ __pycache__/
 .ipynb_checkpoints/
 mlruns/
 .env
+
+# A5 hand-off model is committed on purpose
+!artifacts/model.joblib
