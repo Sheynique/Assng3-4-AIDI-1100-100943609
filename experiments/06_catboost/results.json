@@ -1,0 +1,41 @@
+{
+  "folds": [
+    {
+      "valid_month": 3,
+      "train_rows": 1219,
+      "valid_rows": 578,
+      "auc": 0.7443,
+      "brier": 0.2055
+    },
+    {
+      "valid_month": 4,
+      "train_rows": 1797,
+      "valid_rows": 625,
+      "auc": 0.7622,
+      "brier": 0.1958
+    },
+    {
+      "valid_month": 5,
+      "train_rows": 2422,
+      "valid_rows": 655,
+      "auc": 0.7961,
+      "brier": 0.1824
+    },
+    {
+      "valid_month": 6,
+      "train_rows": 3077,
+      "valid_rows": 629,
+      "auc": 0.7661,
+      "brier": 0.1949
+    }
+  ],
+  "auc_mean": 0.7672,
+  "auc_std": 0.0186,
+  "brier": 0.1946,
+  "name": "06_catboost",
+  "model": "catboost",
+  "params": {},
+  "rows": 3706,
+  "date": "2026-12-03",
+  "commit": "4a379f9"
+}
