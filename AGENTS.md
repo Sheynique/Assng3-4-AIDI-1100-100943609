@@ -49,15 +49,20 @@ Enter the earliest stage whose check has not passed. A stage is done when its
 | `bro` | The human says "bro" or asks for it plainer: restate your last message without jargon. |
 | `handoff` | The chat is long or ending: write `HANDOFF.md` so a fresh session can continue. |
 
-## Working style (Sheynique's preferences — edit freely)
+## Working style (Sheynique's preferences, set 2026-12-03)
 
-- Windows 11, PowerShell, VS Code, Python 3 in a venv. Give commands in
+- **Setup:** Windows 11, PowerShell, VS Code, Python 3. Give commands in
   PowerShell; use `pathlib`, never hard-coded `/` paths.
-- Plans are short: 3–7 bullets. Show the plan, then **wait for OK before
-  writing code or changing data files**. Docs and notes can be edited directly.
-- Explain decisions in plain words; one recommendation, not a survey.
-- Testing: `pytest` for data and feature code (anything that turns an address
-  and date into features). Notebooks are for exploration only and are not tested.
+- **Plans:** short, 3–7 bullets. Detail only when I ask for it.
+- **Ask first:** show the plan and **wait for my OK before writing code or
+  changing data files**. Docs and notes (`A*.md`, `GLOSSARY.md`, `PROJECT.md`)
+  can be edited directly; tell me what changed.
+- **Testing: test-first everywhere.** Before writing any function in `src/` or
+  `tools/`, write a `pytest` test that fails, then the smallest code that passes
+  it, one test at a time (red → green). Test through the function's inputs and
+  outputs, not its internals. Notebooks are for exploration only and are not tested.
+- **Explaining:** plain words, no jargon; give one recommendation with its
+  reason, not a list of every option.
 - Every number written into an `A*.md` file must come from a script in this repo
   that the human can re-run (see `check-the-number`).
 
