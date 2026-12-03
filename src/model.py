@@ -118,6 +118,17 @@ def _xgboost(cfg: dict, cols: list[str]) -> Pipeline:
                      ("cats", AsCategories([c for c in cols if c in CATEGORICAL])), ("clf", clf)])
 
 
+def _catboost(cfg: dict, cols: list[str]) -> Pipeline:
+    """CatBoost with ZIP and class passed as native categories (ordered target
+    statistics), so no one-hot and no fixed level list; unseen levels are handled."""
+    from catboost import CatBoostClassifier
+
+    clf = CatBoostClassifier(cat_features=[c for c in cols if c in CATEGORICAL],
+                             random_seed=cfg.get("seed", 0), thread_count=1, verbose=0,
+                             allow_writing_files=False, **cfg.get("params", {}))
+    return Pipeline([("select", Select(cols)), ("clf", clf)])
+
+
 def make_model(cfg: dict):
     kind = cfg["model"]
     if kind == "benchmark":
@@ -127,4 +138,6 @@ def make_model(cfg: dict):
         return _logreg(cfg, cols)
     if kind == "xgboost":
         return _xgboost(cfg, cols)
+    if kind == "catboost":
+        return _catboost(cfg, cols)
     raise ValueError(f"unknown model {kind!r}")

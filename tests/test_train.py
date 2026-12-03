@@ -56,6 +56,7 @@ def test_benchmark_predicts_the_group_share_with_a_fallback():
     {"model": "logreg", "features": "all", "log_transform": False},
     {"model": "xgboost", "features": "all"},
     {"model": "xgboost", "features": "raw"},
+    {"model": "catboost", "features": "all", "params": {"iterations": 100}},
 ])
 def test_models_learn_the_signal_and_handle_missing_and_unseen_values(cfg):
     df = fake_dev()

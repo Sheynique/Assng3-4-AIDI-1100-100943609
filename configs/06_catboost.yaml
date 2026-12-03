@@ -1,0 +1,8 @@
+name: 06_catboost
+model: catboost
+features: all
+params: {}             # CatBoost defaults (1,000 trees, depth 6, learning rate set automatically)
+seed: 0
+question: "Model family (trees): does CatBoost, which handles ZIP and building class as native categories, beat XGBoost on the same features?"
+expectation: About +0.01 AUC over 02_xgb_default (so ~0.76-0.77), roughly level with 01_logreg; its built-in regularisation should help on the small early folds where default XGBoost over-fitted.
+compare_to: 02_xgb_default
