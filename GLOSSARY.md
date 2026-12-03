@@ -40,6 +40,20 @@ the **comparison window** of a sale. Their median price is the bar the **label**
 1 when the sale's price is above the median price of its **comparison sales**, else 0.
 The model predicts this. _Avoid_: target class, positive, expensive.
 
+**Listing agent**
+The user: the agent who prices and lists a 1–3 family house in Queens for its
+seller. Uses the **above-median** class and probability to set the list price.
+_Avoid_: realtor, broker, user (too vague).
+
+**In-scope house**
+A 1–3 family house in Queens (sales building class categories 01, 02, 03) whose
+**BBL** joins to PLUTO 24v2. Condos and co-ops are out of scope.
+
+**Cut-off**
+The probability above which the class is 1. Set above 0.5 because overpricing
+is the worse mistake for a **listing agent**; chosen on the **development window** only.
+_Avoid_: threshold (fine in code, but say cut-off in writing).
+
 **Share of 1s**
 The fraction of rows whose **label** is 1. Checked overall and per **split**.
 

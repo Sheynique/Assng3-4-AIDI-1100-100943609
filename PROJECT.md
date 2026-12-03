@@ -5,13 +5,14 @@ to the owner of each decision instead of copying it.
 
 ## Intent
 
-Given an NYC address and a proposed 2025 sale date, estimate the probability
-that the sale price lands **above the median** of its comparison sales, plus a
-yes/no class, for the user described in [`A3.md`](A3.md) Part 2.
+Given the address of a 1–3 family house in Queens and a proposed 2025 sale
+date, estimate the probability that it sells **above the median** of its
+comparison sales, plus a yes/no class, so a **listing agent** can set the list
+price (see [`A3.md`](A3.md) Part 2).
 
 Fixed constraints from the course:
 
-- Data: PLUTO **24v2** for lot facts; the course 2025 sales workbook for sales and labels.
+- Data: PLUTO **24v2** for lot facts; Queens annual sales 2024 and 2025 (2024 supplies comparison sales for early 2025).
 - Development window: January–June 2025. Holdout: July–December 2025, used once.
 - At prediction time (A5) the only inputs are an address and a date.
 
@@ -19,7 +20,7 @@ Fixed constraints from the course:
 
 | Stage | Assignment | Check | Notes |
 |---|---|---|---|
-| 01 Frame | A3 Part 2 | open | Draft in `A3.md`; human to confirm user and row definition. |
+| 01 Frame | A3 Part 2 | open | User, scope, output, threshold and repeat sales decided by Sheynique (grill-with-docs); waiting for her check. |
 | 02 Research | A3 Parts 3–4 | open | Draft in `A3.md`; run `tools/verify_data.py` to fill the TODO numbers. |
 | 03 Experiment | A4 | not started | |
 | 04 Serve | A5 | not started | |
@@ -29,7 +30,7 @@ Update this table when a stage's `check.md` changes.
 ## Open questions
 
 - Exact course definition of **eligible sale** and **comparison window** (see `GLOSSARY.md`, marked DRAFT).
-- Name of the label column in the sales workbook.
+- The sales workbooks have no label column: the label is built by `tools/profile_queens.py` from the DRAFT definitions.
 
 ## Links
 
