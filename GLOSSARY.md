@@ -47,7 +47,15 @@ _Avoid_: realtor, broker, user (too vague).
 
 **In-scope house**
 A 1–3 family house in Queens (sales building class categories 01, 02, 03) whose
-**BBL** joins to PLUTO 24v2. Condos and co-ops are out of scope.
+**BBL** joins to PLUTO 24v2 and is not a **shared lot**. Condos and co-ops are out of scope.
+
+**Shared lot**
+One tax lot holding many houses, so PLUTO's facts describe the whole group, not
+the house sold (PLUTO class A8, e.g. Breezy Point). Out of scope.
+_Avoid_: duplicate (its sales are different houses, not repeats).
+
+**Exact duplicate**
+Two sales records with the same **BBL**, sale date, address and price. Keep one.
 
 **Cut-off**
 The probability above which the class is 1. Set above 0.5 because overpricing

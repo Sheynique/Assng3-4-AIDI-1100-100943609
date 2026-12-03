@@ -7,6 +7,9 @@ data/raw/pluto_24v2/pluto_24v2.csv. Prints the numbers A3.md quotes.
 
 The label here uses the DRAFT glossary definitions (see GLOSSARY.md):
   eligible sale     = sale price > $10,000 and the BBL joins to PLUTO 24v2
+  in-scope house    = eligible 1-3 family sale whose PLUTO lot is not class A8
+                      (one lot shared by many houses, e.g. Breezy Point); exact
+                      duplicates (same lot, date, address, price) are removed
   comparison sales  = eligible sales in the same NEIGHBORHOOD and BUILDING CLASS
                       CATEGORY in the WINDOW days *before* the sale date (2024 included)
   label             = 1 if price > median of comparison sales (needs >= MIN_COMPS)
@@ -92,13 +95,21 @@ def main() -> None:
     print("Top neighbourhoods for 1-3 family:", houses.neighborhood.value_counts().head(8).to_dict())
 
     el = s[s.eligible].copy()
-    h = el[el.category.isin(HOUSES)].copy()
+    h = el[el.category.isin(HOUSES)].merge(p[["bbl", "bldgclass"]], on="bbl", how="left")
+    h25_all = h[h.sale_date.dt.year == 2025]
+    a8 = h25_all[h25_all.bldgclass == "A8"]
+    print(f"\n1-3 family eligible 2025: {len(h25_all)} | on shared A8 lots: {len(a8)} "
+          f"{a8.neighborhood.unique().tolist()} | exact duplicates: "
+          f"{h25_all.duplicated(['bbl', 'sale_date', 'address', 'sale_price']).sum()}")
+    h = h[(h.bldgclass != "A8") & ~h.duplicated(["bbl", "sale_date", "address", "sale_price"])].copy()
     h25 = h[h.sale_date.dt.year == 2025]
     rep = h25.bbl.value_counts()
-    print(f"\n1-3 family eligible 2025: {len(h25)} | lots sold >1 time: {(rep > 1).sum()} "
-          f"({rep[rep > 1].sum()} rows) | same lot + same date: {h25.duplicated(['bbl', 'sale_date']).sum()}")
+    print(f"In-scope houses 2025: {len(h25)} | development (Jan-Jun): {(h25.sale_date < '2025-07-01').sum()}"
+          f" | holdout (Jul-Dec): {(h25.sale_date >= '2025-07-01').sum()}")
+    print(f"Houses sold >1 time: {(rep > 1).sum()} ({rep[rep > 1].sum()} rows) | "
+          f"same lot + same date left: {h25.duplicated(['bbl', 'sale_date']).sum()}")
 
-    print("\nDRAFT label, 1-3 family, comparison = same neighbourhood + category, prior N days:")
+    print("\nDRAFT label, in-scope houses, comparison = same neighbourhood + category, prior N days:")
     for w in WINDOWS:
         h[f"label_{w}"] = add_label(h, w)
         x = h[h.sale_date.dt.year == 2025]
