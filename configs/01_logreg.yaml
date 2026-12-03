@@ -1,0 +1,10 @@
+name: 01_logreg
+model: logreg
+features: all
+log_transform: true
+min_category_count: 30
+params: {C: 1.0}
+seed: 0
+question: Does a simple, readable model beat the benchmark?
+expectation: CV ROC AUC about 0.62. Bigger and newer houses should beat their ZIP median more often.
+compare_to: 00_benchmark

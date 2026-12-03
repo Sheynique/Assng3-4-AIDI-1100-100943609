@@ -1,0 +1,6 @@
+name: 00_benchmark
+model: benchmark
+min_group: 30          # ZIP x class-letter groups with fewer sales use the overall share
+seed: 0
+question: How much does "what usually happens to this kind of house in this ZIP" already tell us?
+expectation: CV ROC AUC about 0.55. The label already compares within the ZIP, so the ZIP itself should carry little signal.
