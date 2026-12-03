@@ -1,0 +1,9 @@
+date,run,model,split,auc_mean,auc_std,brier,commit
+2026-12-03,00_benchmark,benchmark,cv,0.5333,0.0327,0.2478,c10d3eb
+2026-12-03,01_logreg,logreg,cv,0.7679,0.0068,0.1951,c10d3eb
+2026-12-03,02_xgb_default,xgboost,cv,0.7515,0.0153,0.2077,c10d3eb
+2026-12-03,03_xgb_raw_features,xgboost,cv,0.7498,0.0065,0.2081,c10d3eb
+2026-12-03,04_logreg_no_log,logreg,cv,0.7643,0.0056,0.1971,c10d3eb
+2026-12-03,05_xgb_tuned,xgboost,cv,0.7719,0.013,0.1928,c10d3eb
+2026-12-03,01_logreg,logreg,cv,0.7679,0.0068,0.1951,c10d3eb
+2026-12-03,02_xgb_default,xgboost,cv,0.7515,0.0153,0.2077,c10d3eb

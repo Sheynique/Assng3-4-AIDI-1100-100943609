@@ -1,0 +1,41 @@
+{
+  "folds": [
+    {
+      "valid_month": 3,
+      "train_rows": 1219,
+      "valid_rows": 578,
+      "auc": 0.5187,
+      "brier": 0.2477
+    },
+    {
+      "valid_month": 4,
+      "train_rows": 1797,
+      "valid_rows": 625,
+      "auc": 0.5046,
+      "brier": 0.2483
+    },
+    {
+      "valid_month": 5,
+      "train_rows": 2422,
+      "valid_rows": 655,
+      "auc": 0.5211,
+      "brier": 0.2517
+    },
+    {
+      "valid_month": 6,
+      "train_rows": 3077,
+      "valid_rows": 629,
+      "auc": 0.5889,
+      "brier": 0.2435
+    }
+  ],
+  "auc_mean": 0.5333,
+  "auc_std": 0.0327,
+  "brier": 0.2478,
+  "name": "00_benchmark",
+  "model": "benchmark",
+  "params": {},
+  "rows": 3706,
+  "date": "2026-12-03",
+  "commit": "c10d3eb"
+}

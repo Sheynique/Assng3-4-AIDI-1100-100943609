@@ -1,0 +1,8 @@
+name: 03_xgb_raw_features
+model: xgboost
+features: raw          # lotarea, bldgarea, unitsres, numfloors, bldgclass, zipcode only
+params: {n_estimators: 300, max_depth: 4, learning_rate: 0.05}
+seed: 0
+question: "Feature set: do the engineered features (age, area per unit, FAR used, month) help?"
+expectation: Lower than 02_xgb_default by about 0.01-0.02 AUC, mostly from losing building age.
+compare_to: 02_xgb_default

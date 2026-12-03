@@ -1,0 +1,17 @@
+name: 05_xgb_tuned
+model: xgboost
+features: all
+seed: 0
+tune:
+  method: optuna-tpe
+  n_trials: 50
+  space:
+    n_estimators: [int, 100, 800]
+    max_depth: [int, 2, 7]
+    learning_rate: [float, 0.01, 0.3, log]
+    min_child_weight: [int, 1, 30]
+    subsample: [float, 0.6, 1.0]
+    colsample_bytree: [float, 0.5, 1.0]
+question: "Tuning: how much does Optuna add over the default XGBoost settings?"
+expectation: +0.01 to +0.02 AUC over 02_xgb_default, mainly by making trees shallower and more regularised on ~3,700 rows.
+compare_to: 02_xgb_default

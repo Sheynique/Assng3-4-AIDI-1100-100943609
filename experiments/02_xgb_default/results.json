@@ -1,0 +1,45 @@
+{
+  "folds": [
+    {
+      "valid_month": 3,
+      "train_rows": 1219,
+      "valid_rows": 578,
+      "auc": 0.7278,
+      "brier": 0.2217
+    },
+    {
+      "valid_month": 4,
+      "train_rows": 1797,
+      "valid_rows": 625,
+      "auc": 0.7574,
+      "brier": 0.2048
+    },
+    {
+      "valid_month": 5,
+      "train_rows": 2422,
+      "valid_rows": 655,
+      "auc": 0.7698,
+      "brier": 0.1965
+    },
+    {
+      "valid_month": 6,
+      "train_rows": 3077,
+      "valid_rows": 629,
+      "auc": 0.751,
+      "brier": 0.2079
+    }
+  ],
+  "auc_mean": 0.7515,
+  "auc_std": 0.0153,
+  "brier": 0.2077,
+  "name": "02_xgb_default",
+  "model": "xgboost",
+  "params": {
+    "n_estimators": 300,
+    "max_depth": 4,
+    "learning_rate": 0.05
+  },
+  "rows": 3706,
+  "date": "2026-12-03",
+  "commit": "c10d3eb"
+}

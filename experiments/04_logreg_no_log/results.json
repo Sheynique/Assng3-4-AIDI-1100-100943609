@@ -1,0 +1,43 @@
+{
+  "folds": [
+    {
+      "valid_month": 3,
+      "train_rows": 1219,
+      "valid_rows": 578,
+      "auc": 0.7608,
+      "brier": 0.1994
+    },
+    {
+      "valid_month": 4,
+      "train_rows": 1797,
+      "valid_rows": 625,
+      "auc": 0.7592,
+      "brier": 0.1983
+    },
+    {
+      "valid_month": 5,
+      "train_rows": 2422,
+      "valid_rows": 655,
+      "auc": 0.7736,
+      "brier": 0.1922
+    },
+    {
+      "valid_month": 6,
+      "train_rows": 3077,
+      "valid_rows": 629,
+      "auc": 0.7637,
+      "brier": 0.1983
+    }
+  ],
+  "auc_mean": 0.7643,
+  "auc_std": 0.0056,
+  "brier": 0.1971,
+  "name": "04_logreg_no_log",
+  "model": "logreg",
+  "params": {
+    "C": 1.0
+  },
+  "rows": 3706,
+  "date": "2026-12-03",
+  "commit": "c10d3eb"
+}

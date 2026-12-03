@@ -1,0 +1,10 @@
+name: 04_logreg_no_log
+model: logreg
+features: all
+log_transform: false
+min_category_count: 30
+params: {C: 1.0}
+seed: 0
+question: "Preprocessing: does log1p on lot area, building area and area per unit help logistic regression?"
+expectation: Slightly lower than 01_logreg; in-scope skew is only ~3, so the gain from logging should be small.
+compare_to: 01_logreg

@@ -1,0 +1,8 @@
+name: 02_xgb_default
+model: xgboost
+features: all
+params: {n_estimators: 300, max_depth: 4, learning_rate: 0.05}
+seed: 0
+question: "Model family: does XGBoost beat logistic regression on the same features?"
+expectation: A little higher than 01_logreg (+0.01 to +0.03 AUC), from interactions such as size x ZIP.
+compare_to: 01_logreg
