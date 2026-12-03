@@ -17,10 +17,12 @@ _Avoid_: ID, parcel number.
 One recorded transfer of a **lot** on a **sale date** at a sale price, as listed in the sales workbook.
 _Avoid_: transaction, deal.
 
-**Eligible sale** — confirmed 2026-12-03
-A **sale** that counts for training and for **comparison sales**: a sale price
-**above $10,000** (lower prices are family transfers and deed changes, not market
-sales) whose **BBL** joins to PLUTO 24v2. Sales that fail either part are dropped, not relabelled.
+**Eligible sale** — confirmed 2026-12-03, changed in A4 (course rule)
+A **sale** that counts for training and for **comparison sales**: a 1–3 family
+sale (sales categories 01, 02, 03) with a sale price of **at least $10,000** (lower
+prices are family transfers and deed changes, not market sales) whose **BBL** joins
+to PLUTO 24v2. Sales that fail any part are dropped, not relabelled.
+_A3 had "above $10,000"; A4 uses the course rule (+2 sales)._
 _Avoid_: valid sale, clean sale.
 
 **Sale date**
@@ -32,11 +34,14 @@ its **comparison sales**. Only sales strictly *before* the sale date are in the
 window; 2024 sales supply the window for early 2025.
 _Avoid_: lookback, period.
 
-**Comparison sales** — confirmed 2026-12-03
-The **eligible sales** in the same neighbourhood and the same building class
-category (one-, two- or three-family) inside the **comparison window** of a sale.
-Their median price is the bar the **label** is measured against. With fewer than
-5 comparison sales the sale gets no label and is left out.
+**Comparison sales** — confirmed 2026-12-03, changed in A4 (course rule)
+All **eligible sales** in the same PLUTO ZIP code inside the **comparison window**
+of a sale, one-, two- and three-family together. Their median price is the bar the
+**label** is measured against. With fewer than **20** comparison sales the sale
+gets no label and is left out.
+_A3 used the same neighbourhood + building class category with at least 5; A4
+switched to the course rule so the reference counts match, and because the ZIP
+comes from PLUTO it can also be found from an address in A5._
 
 **Above-median** / **label**
 1 when the sale's price is above the median price of its **comparison sales**, else 0.
@@ -49,7 +54,9 @@ _Avoid_: realtor, broker, user (too vague).
 
 **In-scope house**
 A 1–3 family house in Queens (sales building class categories 01, 02, 03) whose
-**BBL** joins to PLUTO 24v2 and is not a **shared lot**. Condos and co-ops are out of scope.
+**BBL** joins to PLUTO 24v2, whose PLUTO class is a house (A*, B*, C0, S0–S2) and
+which is not a **shared lot**. Condos, co-ops and lots PLUTO lists as vacant land
+or other uses are out of scope.
 
 **Shared lot**
 One tax lot holding many houses, so PLUTO's facts describe the whole group, not
