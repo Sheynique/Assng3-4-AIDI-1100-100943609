@@ -1,0 +1,13 @@
+# raw and derived data stay local
+data/raw/*
+!data/raw/.gitkeep
+data/interim/
+data/processed/
+*.parquet
+*.pkl
+*.joblib
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+mlruns/
+.env

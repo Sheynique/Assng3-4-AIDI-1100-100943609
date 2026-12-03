@@ -1,0 +1,72 @@
+# Glossary
+
+Format adapted from mattpocock/skills `domain-modeling`: one entry per term, a
+short definition of what it *is*, words to avoid, and **bold** links to other
+terms. No implementation details. Entries marked DRAFT are not yet confirmed
+against the course workbook; confirm them with the `grill-with-docs` skill.
+
+**Lot**
+One NYC tax lot, identified by its **BBL**. PLUTO has one row per lot.
+_Avoid_: property, parcel, building (a lot can hold several buildings).
+
+**BBL**
+The 10-digit borough + block + lot code that joins a **sale** to its **lot** in PLUTO.
+_Avoid_: ID, parcel number.
+
+**Sale**
+One recorded transfer of a **lot** on a **sale date** at a sale price, as listed in the sales workbook.
+_Avoid_: transaction, deal.
+
+**Eligible sale** — DRAFT
+A **sale** that counts for training and for **comparison sales**: an arm's-length
+transfer with a real price (not $0 or a nominal amount), on a single **lot**,
+that joins to PLUTO by **BBL**. Sales that fail any part are dropped, not relabelled.
+_Avoid_: valid sale, clean sale.
+
+**Sale date**
+The date the **sale** closed. In a request it is the *proposed* sale date.
+
+**Comparison window** — DRAFT
+The period before a **sale date** in which other **eligible sales** count as its
+**comparison sales** (for example the previous 90 days). Only sales *before*
+the sale date are in the window.
+_Avoid_: lookback, period.
+
+**Comparison sales** — DRAFT
+The **eligible sales** of similar lots (same area and building class group) inside
+the **comparison window** of a sale. Their median price is the bar the **label** is measured against.
+
+**Above-median** / **label**
+1 when the sale's price is above the median price of its **comparison sales**, else 0.
+The model predicts this. _Avoid_: target class, positive, expensive.
+
+**Share of 1s**
+The fraction of rows whose **label** is 1. Checked overall and per **split**.
+
+**Training row**
+One **eligible sale**: the **lot**'s PLUTO facts plus features built from the **sale date**, with its **label**.
+
+**Prediction-time feature**
+A feature that can be built from only an address and a date, using PLUTO 24v2
+and the calendar. Anything else is a **leak**.
+
+**Leak**
+Information in a feature that would not be known at prediction time, such as the
+sale's own price. A leak makes validation scores look better than real use.
+
+**Development window**
+January–June 2025. All fitting, tuning and cross-validation happen here.
+
+**Holdout**
+July–December 2025. Scored once, at the end of A4, with the chosen model.
+_Avoid_: test set (ambiguous with CV folds).
+
+**Split**
+Either the **development window** or the **holdout**. Never a random split.
+
+**Benchmark**
+The simple rule every model must beat (see `A3.md` Part 3).
+
+**Drift**
+A change between the data the model was built on and the requests it serves,
+seen through PSI on features or a moving **share of 1s** predicted.
