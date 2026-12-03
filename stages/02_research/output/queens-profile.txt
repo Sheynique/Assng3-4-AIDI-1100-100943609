@@ -1,0 +1,35 @@
+PLUTO_COLUMNS: borough, block, lot, cd, bct2020, bctcb2020, ct2010, cb2010, schooldist, council, zipcode, firecomp, policeprct, healthcenterdistrict, healtharea, sanitboro, sanitdistrict, sanitsub, address, zonedist1, zonedist2, zonedist3, zonedist4, overlay1, overlay2, spdist1, spdist2, spdist3, ltdheight, splitzone, bldgclass, landuse, easements, ownertype, ownername, lotarea, bldgarea, comarea, resarea, officearea, retailarea, garagearea, strgearea, factryarea, otherarea, areasource, numbldgs, numfloors, unitsres, unitstotal, lotfront, lotdepth, bldgfront, bldgdepth, ext, proxcode, irrlotcode, lottype, bsmtcode, assessland, assesstot, exempttot, yearbuilt, yearalter1, yearalter2, histdist, landmark, builtfar, residfar, commfar, facilfar, borocode, bbl, condono, tract2010, xcoord, ycoord, zonemap, zmcode, sanborn, taxmap, edesignum, appbbl, appdate, plutomapid, firm07_flag, pfirm15_flag, version, dcpedited, latitude, longitude, notes
+PLUTO version: ['24v2'] | rows: 859012 | Queens rows: 324694
+PLUTO Queens yearbuilt=0: 12051 (3.7%) | lotarea=0: 57 | lotarea>1M sqft: 150 | lotarea skew: 470.7
+
+Sales rows per year: {2024: 25003, 2025: 27258}
+2025 sales <= $10,000: 11355 of 27258 (41.7%)
+2025 real-price sales: 15903 | BBL found in PLUTO 24v2: 79.7%
+
+2025 real-price sales by category (top 12) and PLUTO match:
+                                    n  median_price  pluto_match  gross_sqft_zero
+category                                                                         
+01 ONE FAMILY DWELLINGS          4693      825000.0         1.00             0.01
+10 COOPS - ELEVATOR APARTMENTS   2860      340000.0         1.00             1.00
+02 TWO FAMILY DWELLINGS          2617      995000.0         1.00             0.00
+13 CONDOS - ELEVATOR APARTMENTS  1910      646813.0         0.00             1.00
+09 COOPS - WALKUP APARTMENTS      868      320000.0         1.00             1.00
+03 THREE FAMILY DWELLINGS         606     1320000.0         1.00             0.00
+44 CONDO PARKING                  446      631753.0         0.00             1.00
+12 CONDOS - WALKUP APARTMENTS     296      680000.0         0.00             1.00
+07 RENTALS - WALKUP APARTMENTS    251     1285000.0         1.00             0.00
+04 TAX CLASS 1 CONDOS             214      660000.0         0.00             1.00
+22 STORE BUILDINGS                167     2400000.0         1.00             0.00
+05 TAX CLASS 1 VACANT LAND        158      750000.0         0.97             1.00
+
+1-3 family: 7916 (49.8%) | condo/coop units: 6951 (43.7%)
+1-3 family PLUTO match: 99.9% | condo/coop match: 53.8%
+Top neighbourhoods for 1-3 family: {'FLUSHING-NORTH': 583, 'BAYSIDE': 396, 'ST. ALBANS': 331, 'SO. JAMAICA-BAISLEY PARK': 306, 'RICHMOND HILL': 295, 'QUEENS VILLAGE': 288, 'SPRINGFIELD GARDENS': 269, 'FLUSHING-SOUTH': 249}
+
+1-3 family eligible 2025: 7906 | lots sold >1 time: 239 (527 rows) | same lot + same date: 7
+
+DRAFT label, 1-3 family, comparison = same neighbourhood + category, prior N days:
+   90 days: labelled 92.5% of rows | share of 1s 0.507 | development 0.506 (n=3475) | holdout 0.509 (n=3836)
+  180 days: labelled 96.5% of rows | share of 1s 0.515 | development 0.521 (n=3622) | holdout 0.510 (n=4007)
+  365 days: labelled 98.7% of rows | share of 1s 0.536 | development 0.532 (n=3700) | holdout 0.539 (n=4102)
+  365-day share of 1s by month: {1: 0.542, 2: 0.505, 3: 0.547, 4: 0.539, 5: 0.537, 6: 0.519, 7: 0.575, 8: 0.531, 9: 0.536, 10: 0.545, 11: 0.509, 12: 0.534}
