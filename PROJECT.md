@@ -21,7 +21,7 @@ Fixed constraints from the course:
 | Stage | Assignment | Check | Notes |
 |---|---|---|---|
 | 01 Frame | A3 Part 2 | open | User, scope, output, threshold and repeat sales decided by Sheynique (grill-with-docs); waiting for her check. |
-| 02 Research | A3 Parts 3–4 | pass (script) | All numbers from `data-check.txt`. Sheynique still to review the decisions; window (365 days) and $10,000 cut are DRAFT. |
+| 02 Research | A3 Parts 3–4 | pass (script) | All numbers from `data-check.txt`. Window 365 days and $10,000 cut confirmed by Sheynique. |
 | 03 Experiment | A4 | not started | |
 | 04 Serve | A5 | not started | |
 
@@ -29,8 +29,7 @@ Update this table when a stage's `check.md` changes.
 
 ## Open questions
 
-- Exact course definition of **eligible sale** and **comparison window** (see `GLOSSARY.md`, marked DRAFT).
-- The sales workbooks have no label column: the label is built by `tools/profile_queens.py` from the DRAFT definitions.
+- None. (The sales workbooks have no label column; the label is built by `tools/profile_queens.py` from the confirmed glossary definitions.)
 
 ## Links
 

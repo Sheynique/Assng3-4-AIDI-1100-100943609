@@ -5,7 +5,7 @@
 Reads data/raw/2024_queens.xlsx, data/raw/2025_queens.xlsx and
 data/raw/pluto_24v2/pluto_24v2.csv. Prints the numbers A3.md quotes.
 
-The label here uses the DRAFT glossary definitions (see GLOSSARY.md):
+The label uses the glossary definitions confirmed 2026-12-03 (see GLOSSARY.md):
   eligible sale     = sale price > $10,000 and the BBL joins to PLUTO 24v2
   in-scope house    = eligible 1-3 family sale whose PLUTO lot is not class A8
                       (one lot shared by many houses, e.g. Breezy Point); exact
@@ -13,7 +13,7 @@ The label here uses the DRAFT glossary definitions (see GLOSSARY.md):
   comparison sales  = eligible sales in the same NEIGHBORHOOD and BUILDING CLASS
                       CATEGORY in the WINDOW days *before* the sale date (2024 included)
   label             = 1 if price > median of comparison sales (needs >= MIN_COMPS)
-Change WINDOWS / MIN_COMPS once the course definition is confirmed.
+The confirmed window is 365 days; 90 and 180 are printed only for comparison.
 """
 from __future__ import annotations
 
@@ -123,7 +123,7 @@ def main() -> None:
     print(f"Houses sold >1 time: {(rep > 1).sum()} ({rep[rep > 1].sum()} rows) | "
           f"same lot + same date left: {h25.duplicated(['bbl', 'sale_date']).sum()}")
 
-    print("\nDRAFT label, in-scope houses, comparison = same neighbourhood + category, prior N days:")
+    print("\nLabel (confirmed window: 365 days), in-scope houses, comparison = same neighbourhood + category, prior N days:")
     for w in WINDOWS:
         h[f"label_{w}"] = add_label(h, w)
         x = h[h.sale_date.dt.year == 2025]

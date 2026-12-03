@@ -17,24 +17,26 @@ _Avoid_: ID, parcel number.
 One recorded transfer of a **lot** on a **sale date** at a sale price, as listed in the sales workbook.
 _Avoid_: transaction, deal.
 
-**Eligible sale** — DRAFT
-A **sale** that counts for training and for **comparison sales**: an arm's-length
-transfer with a real price (not $0 or a nominal amount), on a single **lot**,
-that joins to PLUTO by **BBL**. Sales that fail any part are dropped, not relabelled.
+**Eligible sale** — confirmed 2026-12-03
+A **sale** that counts for training and for **comparison sales**: a sale price
+**above $10,000** (lower prices are family transfers and deed changes, not market
+sales) whose **BBL** joins to PLUTO 24v2. Sales that fail either part are dropped, not relabelled.
 _Avoid_: valid sale, clean sale.
 
 **Sale date**
 The date the **sale** closed. In a request it is the *proposed* sale date.
 
-**Comparison window** — DRAFT
-The period before a **sale date** in which other **eligible sales** count as its
-**comparison sales** (for example the previous 90 days). Only sales *before*
-the sale date are in the window.
+**Comparison window** — confirmed 2026-12-03
+The **365 days before** a **sale date**, in which other **eligible sales** count as
+its **comparison sales**. Only sales strictly *before* the sale date are in the
+window; 2024 sales supply the window for early 2025.
 _Avoid_: lookback, period.
 
-**Comparison sales** — DRAFT
-The **eligible sales** of similar lots (same area and building class group) inside
-the **comparison window** of a sale. Their median price is the bar the **label** is measured against.
+**Comparison sales** — confirmed 2026-12-03
+The **eligible sales** in the same neighbourhood and the same building class
+category (one-, two- or three-family) inside the **comparison window** of a sale.
+Their median price is the bar the **label** is measured against. With fewer than
+5 comparison sales the sale gets no label and is left out.
 
 **Above-median** / **label**
 1 when the sale's price is above the median price of its **comparison sales**, else 0.
