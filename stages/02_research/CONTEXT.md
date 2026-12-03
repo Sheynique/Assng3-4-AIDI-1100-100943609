@@ -11,8 +11,8 @@ No models are trained here.
 
 ## Process
 
-1. Run `python tools/verify_data.py --pluto data/raw/pluto_24v2.csv --sales data/raw/sales_2025.xlsx`
-   and save its output to `stages/02_research/output/data-check.txt`.
+1. Run the two commands in `data/README.md` and save their combined output to
+   `stages/02_research/output/data-check.txt`.
 2. For each Part 3 heading in `A3.md` (models and benchmark, preprocessing,
    class balance, outliers, validation, features, tuning, metrics, drift and
    explainability), write the decision in 2–5 lines with its reason. Each choice

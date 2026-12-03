@@ -1,0 +1,13 @@
+# A3 (installed and used now)
+pandas>=3.0
+numpy>=2.4
+openpyxl>=3.1
+pytest>=9.0
+# A4 (modelling)
+scikit-learn>=1.9
+xgboost>=3.0
+optuna>=4.0
+shap>=0.48
+# A5 (serving)
+fastapi>=0.115
+uvicorn>=0.40

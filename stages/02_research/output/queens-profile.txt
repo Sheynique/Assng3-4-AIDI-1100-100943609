@@ -35,3 +35,26 @@ DRAFT label, in-scope houses, comparison = same neighbourhood + category, prior 
   180 days: labelled 96.5% of rows | share of 1s 0.515 | development 0.521 (n=3595) | holdout 0.510 (n=3983)
   365 days: labelled 98.7% of rows | share of 1s 0.535 | development 0.531 (n=3673) | holdout 0.539 (n=4078)
   365-day share of 1s by month: {1: 0.543, 2: 0.504, 3: 0.546, 4: 0.537, 5: 0.537, 6: 0.519, 7: 0.573, 8: 0.531, 9: 0.536, 10: 0.546, 11: 0.51, 12: 0.534}
+
+In-scope houses, PLUTO 24v2 facts (n=7855):
+  yearbuilt=0: 35 (0.45%)
+  lotarea=0: 0 (0.00%)
+  lotarea>1M sqft: 0 (0.00%)
+  bldgarea=0: 33 (0.42%)
+  unitstotal=0: 33 (0.42%)
+  numfloors=0: 0 (0.00%)
+  lotarea median 2850, 99th pct 8488, max 28356 | skew 3.1, skew of log1p 0.3
+  bldgarea skew 3.5, skew of log1p -7.6
+  building classes: 22 values, top {'A1': 2159, 'A5': 1144, 'B3': 873, 'A2': 855, 'B2': 850, 'B1': 670}
+  ZIP codes: 60 | neighbourhoods: 58
+  sale price median 900000, 99th pct 2450000, 99.9th pct 5400000, max 8500000
+  pairs with |r| > 0.8: [('unitsres', 'unitstotal', 0.97)]
+  VIF: {'lotarea': 1.9, 'bldgarea': 11.3, 'unitsres': 20.3, 'unitstotal': 28.9, 'numfloors': 1.4, 'age': 1.2, 'area_per_unit': 10.2, 'far_used': 1.7}
+PSI development -> holdout:
+  lotarea: 0.006
+  bldgarea: 0.005
+  age: 0.007
+  unitsres: 0.000
+  numfloors: 0.001
+  bldgclass: 0.005
+  zipcode: 0.028

@@ -37,6 +37,15 @@ Enter the earliest stage whose check has not passed. A stage is done when its
 `check.md` first line is `pass` (see each contract). Run
 `python tools/check_harness.py` to see every stage's status at once.
 
+**Setup** (once, from the repo root): `python -m pip install -r requirements.txt`.
+Raw data goes in `data/raw/` as described in [`data/README.md`](data/README.md).
+
+**Learn (after any failed check):** when a stage check fails, or the human
+corrects a mistake the harness should have prevented, fix the cause in the file
+that owns it (the stage contract, a skill, `GLOSSARY.md` or this file), and add
+one dated line under "Lessons" in that file: what went wrong and the rule that
+prevents it. Don't keep a separate lessons log.
+
 ## Skills (in `.claude/skills/`; other agents read the SKILL.md directly)
 
 | Skill | Use it when |

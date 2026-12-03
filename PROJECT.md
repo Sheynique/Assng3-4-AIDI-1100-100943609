@@ -21,7 +21,7 @@ Fixed constraints from the course:
 | Stage | Assignment | Check | Notes |
 |---|---|---|---|
 | 01 Frame | A3 Part 2 | open | User, scope, output, threshold and repeat sales decided by Sheynique (grill-with-docs); waiting for her check. |
-| 02 Research | A3 Parts 3–4 | open | Draft in `A3.md`; run `tools/verify_data.py` to fill the TODO numbers. |
+| 02 Research | A3 Parts 3–4 | pass (script) | All numbers from `data-check.txt`. Sheynique still to review the decisions; window (365 days) and $10,000 cut are DRAFT. |
 | 03 Experiment | A4 | not started | |
 | 04 Serve | A5 | not started | |
 
@@ -35,4 +35,4 @@ Update this table when a stage's `check.md` changes.
 ## Links
 
 - Glossary: [`GLOSSARY.md`](GLOSSARY.md)
-- Decision records: [`docs/adr/`](docs/adr/)
+- Decision records: [`docs/adr/`](docs/adr/) — [0001 in-scope houses, one row per sale](docs/adr/0001-in-scope-houses-one-row-per-sale.md)

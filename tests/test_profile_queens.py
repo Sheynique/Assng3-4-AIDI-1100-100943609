@@ -63,6 +63,25 @@ def test_sales_older_than_the_window_do_not_count():
     assert np.isnan(pq.add_label(sales(rows), window=90).iloc[-1])
 
 
+def test_high_corr_pairs_lists_only_strong_pairs():
+    rng = np.random.default_rng(0)
+    a = rng.normal(size=500)
+    df = pd.DataFrame({"a": a, "a_twin": a * 2 + rng.normal(0, 0.01, 500),
+                       "noise": rng.normal(size=500)})
+    pairs = pq.high_corr_pairs(df, 0.8)
+    assert [(x, y) for x, y, _ in pairs] == [("a", "a_twin")]
+
+
+def test_vif_is_about_1_for_unrelated_and_large_for_overlapping_features():
+    rng = np.random.default_rng(0)
+    a, b = rng.normal(size=2000), rng.normal(size=2000)
+    df = pd.DataFrame({"a": a, "b": b, "a_plus_b": a + b + rng.normal(0, 0.1, 2000)})
+    vif = pq.vif(df)
+    assert vif["a_plus_b"] > 10
+    unrelated = pq.vif(df[["a", "b"]])
+    assert unrelated.between(0.9, 1.1).all()
+
+
 def test_too_few_comparisons_gives_no_label():
     rows = five_prior_sales()[:2] + [("BAYSIDE", "01 ONE FAMILY DWELLINGS", "2025-02-01", 350)]
     assert np.isnan(pq.add_label(sales(rows), window=90).iloc[-1])

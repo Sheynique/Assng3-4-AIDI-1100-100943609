@@ -27,3 +27,10 @@ what one training row is.
 The human reads `A3.md` Part 2 and answers: "Could a stranger tell who uses this,
 what they decide, and what one row is?" Write `pass` or `fail: <why>` as the
 first line of `stages/01_frame/output/check.md`. A fail stops the run.
+
+## Lessons
+
+- 2026-12-03: a rule for "same lot, same date, different price" was written from
+  assumption and would have dropped 14 real sales (different Breezy Point houses on
+  one shared lot). Rule: before writing a data-cleaning rule into `A3.md`, look at
+  the actual rows it touches and say how many there are.

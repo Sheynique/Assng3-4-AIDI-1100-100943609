@@ -48,6 +48,20 @@ def load_pluto() -> pd.DataFrame:
     return p
 
 
+def high_corr_pairs(df: pd.DataFrame, limit: float) -> list[tuple[str, str, float]]:
+    """Pairs of columns whose absolute correlation is above `limit`."""
+    c = df.corr()
+    cols = list(c.columns)
+    return [(a, b, round(float(c.loc[a, b]), 2))
+            for i, a in enumerate(cols) for b in cols[i + 1:] if abs(c.loc[a, b]) > limit]
+
+
+def vif(df: pd.DataFrame) -> pd.Series:
+    """Variance inflation factor per column (diagonal of the inverse correlation matrix)."""
+    c = df.dropna().corr().to_numpy()
+    return pd.Series(np.diag(np.linalg.pinv(c)), index=df.columns)
+
+
 def add_label(df: pd.DataFrame, window: int) -> pd.Series:
     """Median of prior eligible sales in the same neighbourhood + category, per sale."""
     out = pd.Series(np.nan, index=df.index)
@@ -121,6 +135,46 @@ def main() -> None:
     x = h[h.sale_date.dt.year == 2025]
     print("  365-day share of 1s by month:",
           x.groupby(x.sale_date.dt.month)["label_365"].mean().round(3).to_dict())
+    house_report(x, p)
+
+
+def house_report(x: pd.DataFrame, p: pd.DataFrame) -> None:
+    """PLUTO facts for in-scope 2025 house sales: outliers, skew, overlap, drift."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from verify_data import psi
+
+    f = x.drop(columns=["bldgclass"]).merge(p, on="bbl", how="left")
+    f["age"] = np.where(f.yearbuilt > 0, f.sale_date.dt.year - f.yearbuilt, np.nan)
+    f["area_per_unit"] = f.bldgarea / f.unitstotal.where(f.unitstotal > 0)
+    f["far_used"] = f.builtfar / f.residfar.where(f.residfar > 0)
+    n = len(f)
+    print(f"\nIn-scope houses, PLUTO 24v2 facts (n={n}):")
+    for name, mask in [("yearbuilt=0", f.yearbuilt == 0), ("lotarea=0", f.lotarea == 0),
+                       ("lotarea>1M sqft", f.lotarea > 1e6), ("bldgarea=0", f.bldgarea == 0),
+                       ("unitstotal=0", f.unitstotal == 0), ("numfloors=0", f.numfloors == 0)]:
+        print(f"  {name}: {int(mask.sum())} ({mask.mean():.2%})")
+    print(f"  lotarea median {f.lotarea.median():.0f}, 99th pct {f.lotarea.quantile(.99):.0f}, max {f.lotarea.max():.0f}"
+          f" | skew {f.lotarea.skew():.1f}, skew of log1p {np.log1p(f.lotarea).skew():.1f}")
+    print(f"  bldgarea skew {f.bldgarea.skew():.1f}, skew of log1p {np.log1p(f.bldgarea).skew():.1f}")
+    print(f"  building classes: {f.bldgclass.nunique()} values, top {f.bldgclass.value_counts().head(6).to_dict()}")
+    print(f"  ZIP codes: {f.zipcode.nunique()} | neighbourhoods: {f.neighborhood.nunique()}")
+    price = f.sale_price
+    print(f"  sale price median {price.median():.0f}, 99th pct {price.quantile(.99):.0f},"
+          f" 99.9th pct {price.quantile(.999):.0f}, max {price.max():.0f}")
+
+    num = f[["lotarea", "bldgarea", "unitsres", "unitstotal", "numfloors", "age",
+             "area_per_unit", "far_used"]]
+    print("  pairs with |r| > 0.8:", high_corr_pairs(num, 0.8) or "none")
+    print("  VIF:", vif(num).round(1).to_dict())
+
+    dev, hold = f[f.sale_date < "2025-07-01"], f[f.sale_date >= "2025-07-01"]
+    print("PSI development -> holdout:")
+    for col in ["lotarea", "bldgarea", "age", "unitsres", "numfloors", "bldgclass", "zipcode"]:
+        e, a = dev[col], hold[col]
+        if col in ("bldgclass", "zipcode"):
+            e, a = e.astype(str), a.astype(str)
+        print(f"  {col}: {psi(e, a):.3f}")
 
 
 if __name__ == "__main__":
