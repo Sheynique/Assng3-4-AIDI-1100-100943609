@@ -1,0 +1,30 @@
+{
+  "reference_check": {
+    "eligible_2025": 7908,
+    "labelled_2025": 7894,
+    "development_rows": 3750,
+    "development_share": 0.541,
+    "holdout_rows": 4144,
+    "holdout_share": 0.531
+  },
+  "scope_step": {
+    "dropped": {
+      "shared lot": 51,
+      "not a 1-3 family house": 37
+    },
+    "dropped_by_split": {
+      "development": 44,
+      "holdout": 44
+    }
+  },
+  "final_table": {
+    "development": {
+      "rows": 3706,
+      "share_of_1s": 0.539
+    },
+    "holdout": {
+      "rows": 4100,
+      "share_of_1s": 0.529
+    }
+  }
+}
