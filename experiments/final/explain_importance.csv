@@ -1,0 +1,11 @@
+,mean_abs_contribution,direction
+bldgarea,0.6328,0.92
+zipcode,0.4097,
+lotarea,0.3831,0.93
+unitsres,0.3567,1.0
+bldgclass,0.2134,
+sale_month,0.1446,1.0
+far_used,0.1275,-0.47
+age,0.1002,-1.0
+numfloors,0.0749,0.22
+area_per_unit,0.0664,0.93

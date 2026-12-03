@@ -1,0 +1,39 @@
+{
+  "bbl": 4073270033,
+  "address": "47-14 211 Street, Bayside, NY 11361",
+  "sale_date": "2025-09-15",
+  "pluto_record": {
+    "zipcode": 11361.0,
+    "address": "47-14 211 STREET",
+    "bldgclass": "A1",
+    "lotarea": 3248.0,
+    "bldgarea": 1400.0,
+    "numfloors": 2.5,
+    "unitsres": 1.0,
+    "yearbuilt": 1940.0,
+    "builtfar": 0.43,
+    "residfar": 0.5,
+    "bbl": 4073270033.0,
+    "version": "24v2"
+  },
+  "features": {
+    "lotarea": 3248.0,
+    "bldgarea": 1400.0,
+    "age": 85.0,
+    "area_per_unit": 1400.0,
+    "unitsres": 1.0,
+    "numfloors": 2.5,
+    "bldgclass": "A1",
+    "zipcode": "11361",
+    "far_used": 0.86,
+    "sale_month": 9
+  },
+  "probability": 0.5261049706949745,
+  "above_median": 0,
+  "cut_off": 0.57,
+  "top_reasons_log_odds": {
+    "bldgarea": -0.3607,
+    "unitsres": -0.3013,
+    "sale_month": 0.1316
+  }
+}

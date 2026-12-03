@@ -22,7 +22,7 @@ Fixed constraints from the course:
 |---|---|---|---|
 | 01 Frame | A3 Part 2 | pass (Sheynique) | User, scope, output, cut-off and repeat sales decided by Sheynique (grill-with-docs). |
 | 02 Research | A3 Parts 3–4 | pass (script) | All numbers from `data-check.txt`. Window 365 days and $10,000 cut confirmed by Sheynique. |
-| 03 Experiment | A4 | not started | |
+| 03 Experiment | A4 | pass (script) | Reference counts match; LR chosen (CV 0.768, holdout 0.787 once); hand-off in `artifacts/`. |
 | 04 Serve | A5 | not started | |
 
 Update this table when a stage's `check.md` changes.

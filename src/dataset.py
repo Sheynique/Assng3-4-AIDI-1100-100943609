@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from src.drift import psi
 from src.features import FEATURES, PLUTO_COLUMNS, build_features, in_scope
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -98,6 +99,9 @@ def build() -> tuple[pd.DataFrame, dict]:
         sp: {"rows": int((table.split == sp).sum()),
              "share_of_1s": round(float(table.loc[table.split == sp, "label"].mean()), 3)}
         for sp in ("development", "holdout")}
+    dev_f, hold_f = table[table.split == "development"], table[table.split == "holdout"]
+    counts["psi_development_to_holdout"] = {
+        c: round(psi(dev_f[c], hold_f[c]), 3) for c in ["bldgarea", "lotarea", "age", "zipcode", "bldgclass"]}
     return table.sort_values("sale_date").reset_index(drop=True), counts
 
 

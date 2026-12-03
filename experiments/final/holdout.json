@@ -1,0 +1,86 @@
+{
+  "run": "01_logreg",
+  "rows": 4100,
+  "share_of_1s": 0.529,
+  "roc_auc": 0.7874,
+  "brier": 0.1887,
+  "at_cut_off": {
+    "precision": 0.737,
+    "recall": 0.708,
+    "share_flagged": 0.508
+  },
+  "at_0.5": {
+    "precision": 0.704,
+    "recall": 0.799,
+    "share_flagged": 0.6
+  },
+  "cv_auc": 0.7679,
+  "calibration": [
+    {
+      "mean_predicted": 0.133,
+      "share_of_1s": 0.102,
+      "rows": 410
+    },
+    {
+      "mean_predicted": 0.272,
+      "share_of_1s": 0.232,
+      "rows": 410
+    },
+    {
+      "mean_predicted": 0.374,
+      "share_of_1s": 0.329,
+      "rows": 410
+    },
+    {
+      "mean_predicted": 0.461,
+      "share_of_1s": 0.398,
+      "rows": 410
+    },
+    {
+      "mean_predicted": 0.537,
+      "share_of_1s": 0.517,
+      "rows": 410
+    },
+    {
+      "mean_predicted": 0.616,
+      "share_of_1s": 0.6,
+      "rows": 410
+    },
+    {
+      "mean_predicted": 0.688,
+      "share_of_1s": 0.629,
+      "rows": 410
+    },
+    {
+      "mean_predicted": 0.76,
+      "share_of_1s": 0.759,
+      "rows": 410
+    },
+    {
+      "mean_predicted": 0.841,
+      "share_of_1s": 0.846,
+      "rows": 410
+    },
+    {
+      "mean_predicted": 0.924,
+      "share_of_1s": 0.876,
+      "rows": 410
+    }
+  ],
+  "date": "2026-12-03",
+  "commit": "88f31ae",
+  "cut_off": {
+    "cut_off": 0.57,
+    "rule": "best F0.5 in [0.50, 0.80] on out-of-fold CV predictions",
+    "cv_at_cut_off": {
+      "precision": 0.763,
+      "recall": 0.634,
+      "share_flagged": 0.456
+    },
+    "cv_at_0.5": {
+      "precision": 0.725,
+      "recall": 0.721,
+      "share_flagged": 0.546
+    }
+  }
+}

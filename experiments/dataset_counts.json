@@ -26,5 +26,12 @@
       "rows": 4100,
       "share_of_1s": 0.529
     }
+  },
+  "psi_development_to_holdout": {
+    "bldgarea": 0.006,
+    "lotarea": 0.006,
+    "age": 0.007,
+    "zipcode": 0.029,
+    "bldgclass": 0.005
   }
 }
